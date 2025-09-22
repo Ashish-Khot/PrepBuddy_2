@@ -4,6 +4,16 @@ import API from "../api";
 import CourseCard from "./CourseCard";
 import "./CourseDashboard.css";
 
+
+function calculateProgress(course) {
+  const totalLessons = course.modules.reduce((sum, m) => sum + (m.lessons?.length || 0), 0);
+  const completedLessons = course.modules.reduce(
+    (sum, m) => sum + (m.lessons?.filter(l => l.completed).length || 0),
+    0
+  );
+  return totalLessons ? Math.round((completedLessons / totalLessons) * 100) : 0;
+}
+
 function CourseDashboard() {
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -37,11 +47,19 @@ function CourseDashboard() {
 
   return (
     <div className="course-dashboard-bg">
-      <div className="course-dashboard-container">
+      <h2 className="dashboard-title">All Courses</h2>
+      <p className="dashboard-subtitle">Discover and continue your learning journey</p>
+      <div className="course-dashboard-container grid-layout">
         {courses.length === 0 ? (
           <div className="no-courses">No courses found.</div>
         ) : (
-          courses.map((course) => <CourseCard key={course._id} course={course} />)
+          courses.map((course) => (
+            <CourseCard
+              key={course._id}
+              course={course}
+              progress={calculateProgress(course)}
+            />
+          ))
         )}
       </div>
     </div>

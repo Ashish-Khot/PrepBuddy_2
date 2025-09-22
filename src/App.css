@@ -1,5 +1,3 @@
-
-
 body {
   margin: 0;
   font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
@@ -58,4 +56,20 @@ body {
     padding: 0;
     gap: 8px;
   }
+}
+
+.dashboard-layout {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  width: 100vw;
+  min-height: 100vh;
+  background: #f7f8fa;
+}
+.dashboard-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 100vh;
 }

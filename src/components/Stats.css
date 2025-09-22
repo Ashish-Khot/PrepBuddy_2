@@ -1,9 +1,57 @@
-.stats-section {
-  background: #fff;
-  border-radius: 16px;
-  padding: 32px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+
+.dashboard-widgets {
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  margin-bottom: 24px;
 }
+.stats-welcome-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-left: 40px;
+  margin-bottom: 18px;
+}
+.stats-subtitle {
+  color: #7b7f8a;
+  font-size: 1.12rem;
+}
+.stats-widgets-row {
+  display: flex;
+  gap: 32px;
+  margin-left: 40px;
+  margin-bottom: 32px;
+}
+.stats-widget {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(80,80,180,0.08);
+  padding: 24px 32px;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 1.08rem;
+}
+.stats-widget .widget-icon {
+  font-size: 2rem;
+  margin-bottom: 6px;
+}
+.stats-widget .widget-label {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #1a2340;
+}
+.stats-widget .widget-desc {
+  color: #7b7f8a;
+  font-size: 1rem;
+}
+.stats-widget.blue { background: #e0e7ff; }
+.stats-widget.purple { background: #ede9fe; }
+.stats-widget.green { background: #d1fae5; }
+.stats-widget.orange { background: #fef3c7; }
 
 @media (max-width: 600px) {
   .stats-section {

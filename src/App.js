@@ -10,17 +10,21 @@ import StudySchedulePage from "./pages/StudySchedulePage";
 import { useParams } from "react-router-dom";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import "./App.css";
+import Sidebar from "./components/Sidebar";
 
 function Dashboard() {
   const navigate = useNavigate();
   const { user } = useAuth();
   return (
-    <div className="app-container">
-      <Header user={user} />
-      <Stats user={user} />
-      <div className="main-content">
-        <Courses onContinue={() => navigate("/course/1")} />
-        <Activity user={user} />
+    <div className="app-container dashboard-layout">
+      <Sidebar />
+      <div className="dashboard-main">
+        <Header user={user} />
+        <Stats user={user} />
+        <div className="main-content">
+          <Courses onContinue={() => navigate("/course/1")} />
+          <Activity user={user} />
+        </div>
       </div>
     </div>
   );
